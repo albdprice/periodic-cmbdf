@@ -1,0 +1,9 @@
+{
+ "dummy": 1.0063177006821353,
+ "linear_ridge": 0.7177106872645073,
+ "linear_ridge_log": 0.7183848001105596,
+ "linear_interactions": 0.5761777442781647,
+ "random_forest": 0.2523991889419419,
+ "xgboost": 0.26045544593273257,
+ "laplacian_fold0": 0.2233154823899148
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "periodic-cmbdf"
+version = "1.0.0"
+description = "Periodic convolutional Many-Body Distribution Functionals (p-cMBDF) for solid-state machine learning"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Alastair J. A. Price", email = "alastairj.price@utoronto.ca"},
+]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.9",
+    "numba>=0.57",
+    "joblib>=1.2",
+    "scikit-learn>=1.2",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+ase = ["ase>=3.22"]
+all = ["torch>=2.0", "ase>=3.22", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+include = ["cMBDF*"]
