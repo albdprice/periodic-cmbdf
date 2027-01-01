@@ -148,7 +148,7 @@ Official full-dataset five-fold cross-validation across five Matbench tasks (no 
 | `mp_gap` (106,113, eV) | 1.3272 | 0.5597 / 0.5066 / 0.4825 | 0.5091 / 0.4610 | 0.3743 / 0.3325 | 0.3232 / **0.2900** | 0.3460 / 0.2199 / 0.2972 / 0.1861 |
 | `mp_e_form` (132,752, eV/atom) | 1.0059 | 0.0878 / 0.0657 / 0.0574 | 0.0831 / 0.0749 | 0.0506 / 0.0415 | 0.0369 / **0.0332** | 0.1160 / 0.0448 / 0.0337 / 0.0215 |
 
-- **Unseen-element generalization (`mp_e_form`, 6 held-out elements, 26,915 test crystals):** Frozen 388-D p-cMBDF reaches **0.121 eV/atom** alone (no element IDs and no appended atomic properties) and **0.096 eV/atom** with continuous periodic-table properties, versus 0.361 eV/atom for discrete one-hot embeddings (mean fallback) and 0.450 eV/atom for atomic properties alone.
+- **Unseen-element generalization (`mp_e_form`, 6 held-out elements, 26,915 test crystals):** Frozen 388-D p-cMBDF reaches **0.121 eV/atom** alone (no element IDs and no appended atomic properties) and **0.096 eV/atom** with continuous periodic-table properties, avoiding the collapse of discrete one-hot embeddings (0.361 eV/atom) and atomic properties alone (0.450 eV/atom), compared to 0.080 eV/atom (binned) and 0.070 eV/atom (continuous) for three-layer message-passing CGCNN on the same splits.
 - **QM9 molecular atomization energies (`pbc=False`, local $\delta$-Laplacian KRR, $N=8{,}000$):** 1.164 kcal/mol (40-D core) $\to$ 1.073 (76-D Steinhardt) $\to$ 1.007 (120-D multi-chem) $\to$ **0.979 kcal/mol** (156-D extended).
 
 ![Matbench summary and accuracy-complexity trade-offs](figures/fig4_matbench_pareto.png)
