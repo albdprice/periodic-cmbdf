@@ -115,19 +115,19 @@ forces = -r_t.grad      # dE/dR
 cell_grad = c_t.grad    # dE/dh (for virial/stress)
 ```
 
-### Neural architectures (`v2-neural`: `PairCMBDFEdgeGatedGNN` & `SmoothHermiteEquivariantPotential`)
+### Neural architectures (`v2-neural`: `PairCMBDFEdgeGatedGNN` & `EquivariantDensityPotential`)
 
-On branch `v2-neural`, `cMBDF/neural_architectures.py` exposes differentiable $\mathcal{O}(1)$-species neural building blocks with zero discrete element embeddings:
+On branch `v2-neural`, `cMBDF/pair_edge_gnn.py` and `cMBDF/equivariant_density.py` expose differentiable $\mathcal{O}(1)$-species neural building blocks with zero discrete element embeddings:
 
 ```python
-import torch
-from cMBDF.neural_architectures import PairCMBDFEdgeGatedGNN, SmoothHermiteEquivariantPotential
+from cMBDF.pair_edge_gnn import EdgeGatedTwoHopNet, PairCMBDFEdgeGatedGNN
+from cMBDF.equivariant_density import SmoothHermiteDensityCMBDF, EquivariantDensityPotential
 
 # 1. Crystal property prediction with unsummed pair-cMBDF edges (zero line graphs, zero element IDs)
-gnn = PairCMBDFEdgeGatedGNN(node_in_dim=206, hidden_dim=192, n_layers=3)
+gnn = PairCMBDFEdgeGatedGNN(node_dim=194, pt_dim=12, hidden=192, n_layers=3)
 
 # 2. O(N n_nbr) smooth Hermite density-trick equivariant potential for periodic MD (zero triplet loop)
-mlip = SmoothHermiteEquivariantPotential(rcut=5.5, n_centers=6, hidden_dim=64)
+mlip = EquivariantDensityPotential(rcut=6.0, n_centers=6, hidden=64)
 ```
 
 ### Supercell-invariant regression
