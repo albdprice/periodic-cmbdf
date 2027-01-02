@@ -136,6 +136,9 @@ mlip = EquivariantDensityPotential(rcut=6.0, n_centers=6, hidden=64)
 - **Real-DFT equivariant density-trick MLIP (`101.4k` params, zero triplet loop, zero discrete IDs):** `MAPbI3` (`0.907 meV/atom`, `37.97 meV/Å`, $R^2=0.9958$), `H2O_RPBE-D3` (`1.572 meV/atom`, `89.35 meV/Å`, matching discrete-$Z$ `89.52 meV/Å`), and 23–32% lower zero-shot unseen-element force error (`Cu`, `V`) on a 5-element Cantor HEA.
 - Compiled manuscript for `v2-neural`: [`paper/pcmbdf_neural_preprint.pdf`](paper/pcmbdf_neural_preprint.pdf).
 
+![Pair-cMBDF 5-fold Matbench sweep](figures/v2_neural/fig1_matbench_sweep.png)
+![Equivariant density-trick MD and HEA unseen-element transfer](figures/v2_neural/fig3_equiv_density_md.png)
+
 ### Supercell-invariant regression
 
 For intensive crystal properties, fit per-element normalization and atomic-additive models within each training fold:
