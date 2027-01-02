@@ -130,6 +130,12 @@ gnn = PairCMBDFEdgeGatedGNN(node_dim=194, pt_dim=12, hidden=192, n_layers=3)
 mlip = EquivariantDensityPotential(rcut=6.0, n_centers=6, hidden=64)
 ```
 
+**`v2-neural` headline benchmarks (zero discrete element IDs):**
+- **Official 5-fold Matbench CV (`PairCMBDFEdgeGatedGNN`, 724k params, beats CGCNN on 5/5 tasks and MODNet on 4/5):** `phonons = 34.13 ± 3.02 cm⁻¹`, `dielectric = 0.2935 ± 0.0641`, `perovskites = 0.0444 ± 0.0017 eV/u.c.`, `mp_gap = 0.2133 ± 0.0042 eV`, `mp_e_form = 0.0280 ± 0.0004 eV/atom`.
+- **Component ablation (fold-0, matched `H=192, L=3`):** Layer-0 194-D p-cMBDF drives a `-9.2%` reduction on 84-element `mp_e_form` (`0.03034 → 0.02755 eV/atom`), while continuous-PT + pair-cMBDF edges reach `0.03648 eV/u.c.` on fixed-topology `perovskites`.
+- **Real-DFT equivariant density-trick MLIP (`101.4k` params, zero triplet loop, zero discrete IDs):** `MAPbI3` (`0.907 meV/atom`, `37.97 meV/Å`, $R^2=0.9958$), `H2O_RPBE-D3` (`1.572 meV/atom`, `89.35 meV/Å`, matching discrete-$Z$ `89.52 meV/Å`), and 23–32% lower zero-shot unseen-element force error (`Cu`, `V`) on a 5-element Cantor HEA.
+- Compiled manuscript for `v2-neural`: [`paper/pcmbdf_neural_preprint.pdf`](paper/pcmbdf_neural_preprint.pdf).
+
 ### Supercell-invariant regression
 
 For intensive crystal properties, fit per-element normalization and atomic-additive models within each training fold:
